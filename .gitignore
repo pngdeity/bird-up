@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+
+# Python (legacy)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Data
+data/
+
+# Terraform / OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.backup
+tfplan
+*.tfvars
+
+# Project
+todo/
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+
+# ── Mount EBS data volume ──────────────────────────────────────────────
+if blkid /dev/sdf; then
+  mount /dev/sdf /data || true
+else
+  mkfs -t xfs /dev/sdf
+  mkdir -p /data
+  mount /dev/sdf /data
+fi
+
+# ── Download input PDF from S3 if not already present ──────────────────
+if [ ! -f /data/input.pdf ]; then
+  aws s3 cp "s3://${bucket_name}/input/input.pdf" /data/input.pdf
+fi
+
+# ── Pull self-contained binary from S3 ─────────────────────────────────
+aws s3 cp "s3://${bucket_name}/release/${pipeline_version}/pipeline" /usr/local/bin/pipeline
+chmod +x /usr/local/bin/pipeline
+
+# ── Run extraction pipeline ────────────────────────────────────────────
+WORKERS=$([ "${workers}" -gt 0 ] && echo "${workers}" || echo "$(nproc)")
+exec /usr/local/bin/pipeline run \
+  --pdf /data/input.pdf \
+  --schema /data/schema.json \
+  --output /data/output/ \
+  --upload-s3 "s3://${bucket_name}/output/" \
+  --workers "$WORKERS" \
+  2>&1 | tee /data/pipeline.log

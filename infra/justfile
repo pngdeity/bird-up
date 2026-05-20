@@ -1,0 +1,22 @@
+_env := env_var_or_default("ENV", "dev")
+
+default:
+    @just --list
+
+init:
+    tofu init
+
+plan:
+    tofu plan -var-file="environments/{{_env}}/terraform.tfvars"
+
+apply:
+    tofu apply -var-file="environments/{{_env}}/terraform.tfvars"
+
+destroy:
+    tofu destroy -var-file="environments/{{_env}}/terraform.tfvars"
+
+fmt:
+    tofu fmt -recursive
+
+validate:
+    tofu validate

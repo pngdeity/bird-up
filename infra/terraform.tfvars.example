@@ -1,0 +1,16 @@
+environment           = "dev"
+project_name          = "pdf-extract"
+region                = "us-east-1"
+compute_mode          = "ec2"
+vpc_cidr              = "10.0.0.0/16"
+availability_zones    = ["us-east-1a", "us-east-1b"]
+pipeline_bucket_name  = ""
+ebs_volume_size_gb    = 1200
+instance_type         = "m7i.4xlarge"
+batch_max_vcpus       = 256
+batch_instance_types  = ["c6i.xlarge", "c6a.xlarge", "c5.xlarge"]
+worker_image_tag      = "latest"
+tags = {
+  Owner      = "data-engineering"
+  CostCenter = "pdf-extraction"
+}
