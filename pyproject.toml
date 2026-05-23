@@ -1,0 +1,20 @@
+[project]
+name = "bird-up-discovery"
+version = "0.1.0"
+description = "PDF page type and column schema discovery"
+requires-python = ">=3.11"
+dependencies = [
+    "pikepdf>=9.0",
+]
+optional-dependencies.dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+]
+
+[tool.mypy]
+strict = true
+disallow_any_generics = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+exclude = ["src-python/"]

@@ -38,15 +38,15 @@ variable "pipeline_bucket_name" {
 }
 
 variable "ebs_volume_size_gb" {
-  description = "Size in GB for the EBS data volume (input 300GB + output ~300GB + overhead)"
+  description = "Size in GB for the EBS data volume (input ~300MB + output + overhead)"
   type        = number
-  default     = 1200
+  default     = 30
 }
 
 variable "instance_type" {
   description = "EC2 instance type"
   type        = string
-  default     = "m7i.4xlarge"
+  default     = "c6i.large"
 }
 
 variable "pipeline_version" {

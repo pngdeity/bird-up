@@ -13,9 +13,9 @@ resource "aws_iam_role" "instance" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect  = "Allow"
+      Effect    = "Allow"
       Principal = { Service = "ec2.amazonaws.com" }
-      Action = "sts:AssumeRole"
+      Action    = "sts:AssumeRole"
     }]
   })
   tags = var.tags
@@ -71,9 +71,9 @@ resource "aws_instance" "extraction" {
 
   user_data = base64encode(templatefile("${path.module}/templates/userdata.sh.tftpl", {
     bucket_name      = var.pipeline_bucket_name
-    pipeline_version  = var.pipeline_version
-    workers           = var.extraction_workers
-    compute_mode      = var.environment
+    pipeline_version = var.pipeline_version
+    workers          = var.extraction_workers
+    compute_mode     = var.environment
   }))
 
   metadata_options {

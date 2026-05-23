@@ -198,8 +198,8 @@ resource "aws_iam_role_policy" "step_functions" {
         Resource = ["arn:aws:events:*:*:rule/StepFunctionsGetEventsForBatchJobsRule"]
       },
       {
-        Effect   = "Allow"
-        Action   = "iam:PassRole"
+        Effect = "Allow"
+        Action = "iam:PassRole"
         Resource = [
           aws_iam_role.survey_job.arn,
           aws_iam_role.worker_job.arn,
@@ -245,11 +245,11 @@ resource "aws_batch_compute_environment" "main" {
 }
 
 resource "aws_batch_job_queue" "main" {
-  name                = "${var.environment}-${var.project_name}-queue"
-  state               = "ENABLED"
-  priority            = 1
+  name                 = "${var.environment}-${var.project_name}-queue"
+  state                = "ENABLED"
+  priority             = 1
   compute_environments = [aws_batch_compute_environment.main.arn]
-  tags                = var.tags
+  tags                 = var.tags
 }
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -372,9 +372,9 @@ resource "aws_sfn_state_machine" "pipeline" {
         Next = "FanOut"
       }
       FanOut = {
-        Type               = "Map"
-        ItemsPath          = "$.chunks"
-        MaxConcurrency     = 50
+        Type           = "Map"
+        ItemsPath      = "$.chunks"
+        MaxConcurrency = 50
         ItemProcessor = {
           StartAt = "ExtractChunk"
           States = {

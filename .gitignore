@@ -12,17 +12,20 @@ __pycache__/
 *.pyo
 .venv/
 
-# Data
-data/
+# Data — ignore PDFs, keep READMEs and schema
+data/*.pdf
+data/**/*.pdf
 
 # Terraform / OpenTofu
 .terraform/
 *.tfstate
 *.tfstate.backup
 tfplan
-*.tfvars
+# Ignore environment-specific tfvars, keep example template
+environments/*/terraform.tfvars
+terraform.tfvars
 
-# Project
+# Project — archived/transient
 todo/
 
 # IDE

@@ -20,3 +20,6 @@ fmt:
 
 validate:
     tofu validate
+
+clean:
+    rm -rf .terraform/ .terraform.lock.hcl
